@@ -10,70 +10,62 @@ body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
     background: linear-gradient(135deg, #ff9ec4, #ffc1e3, #ffe4f2);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    overflow-x: hidden;
 }
 
-/* Floating background circles */
+/* Floating particles VFX */
 body::before, body::after {
     content: "";
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    background: rgba(255,255,255,0.2);
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.15);
     border-radius: 50%;
-    animation: float 6s infinite ease-in-out;
+    animation: float 8s infinite ease-in-out;
 }
 
 body::after {
     top: 70%;
-    left: 70%;
-    width: 150px;
-    height: 150px;
-    animation-delay: 3s;
+    left: 60%;
+    width: 200px;
+    height: 200px;
+    animation-delay: 4s;
 }
 
 @keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
-    100% { transform: translateY(0px); }
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0); }
 }
 
 .container {
-    background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 30px;
+    padding: 20px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    width: 320px;
-    z-index: 1;
 }
 
+/* Profile */
 .profile {
     width: 120px;
     height: 120px;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid white;
-    margin-bottom: 15px;
+    margin-top: 20px;
 }
 
+/* Text */
 h1 {
-    margin: 10px 0;
-    color: #fff;
+    color: white;
 }
 
 p {
-    color: #fff;
-    font-size: 14px;
+    color: white;
 }
 
+/* Subscribe Button */
 .subscribe-btn {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: 15px;
     padding: 12px 25px;
     background: linear-gradient(45deg, #ff4da6, #ff66cc);
     color: white;
@@ -84,11 +76,43 @@ p {
 }
 
 .subscribe-btn:hover {
-    transform: scale(1.08);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #ff66cc;
 }
 
-/* Glow effect */
-.subscribe-btn:active {
+/* Shorts Section */
+.shorts-title {
+    margin-top: 40px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Grid */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 15px;
+}
+
+/* Thumbnail */
+.video {
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.3s;
+}
+
+.video img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Hover effect */
+.video:hover {
+    transform: scale(1.05);
     box-shadow: 0 0 15px #ff66cc;
 }
 </style>
@@ -98,28 +122,54 @@ p {
 
 <div class="container">
 
-    <!-- Profile Image (with fallback) -->
-    <img src="./channel.png" 
-         alt="Channel Profile" 
-         class="profile"
-         onerror="this.src='https://via.placeholder.com/120?text=Craft01art'">
+    <!-- Profile Image (NO REMOVE) -->
+    <img src="channel.png" class="profile">
 
-    <!-- Channel Name -->
     <h1>@Craft01art</h1>
 
-    <!-- Description -->
     <p>
         Welcome to my creative world 🎨<br>
-        I share amazing art, crafts, and creative ideas.<br>
-        Subscribe and support the journey 💖
+        Amazing art, crafts & creative ideas 💖
     </p>
 
-    <!-- Subscribe Button -->
-    <a href="https://youtube.com/@craft01art?si=2yk3PXzeU-dJoz04"
-       target="_blank"
+    <!-- Subscribe -->
+    <a href="https://youtube.com/@craft01art?si=2yk3PXzeU-dJoz04" 
+       target="_blank" 
        class="subscribe-btn">
        Subscribe Now
     </a>
+
+    <!-- Shorts Title -->
+    <div class="shorts-title">My YouTube Shorts</div>
+
+    <!-- Videos -->
+    <div class="video-grid">
+
+        <a href="https://youtube.com/shorts/RL9c5xSDyqU" target="_blank" class="video">
+            <img src="https://img.youtube.com/vi/RL9c5xSDyqU/hqdefault.jpg">
+        </a>
+
+        <a href="https://youtube.com/shorts/gtGght6ZmoI" target="_blank" class="video">
+            <img src="https://img.youtube.com/vi/gtGght6ZmoI/hqdefault.jpg">
+        </a>
+
+        <a href="https://youtube.com/shorts/nzvVMgloVPI" target="_blank" class="video">
+            <img src="https://img.youtube.com/vi/nzvVMgloVPI/hqdefault.jpg">
+        </a>
+
+        <a href="https://youtube.com/shorts/jvG2MO-WQxU" target="_blank" class="video">
+            <img src="https://img.youtube.com/vi/jvG2MO-WQxU/hqdefault.jpg">
+        </a>
+
+        <a href="https://youtube.com/shorts/WEn7UdXzNBg" target="_blank" class="video">
+            <img src="https://img.youtube.com/vi/WEn7UdXzNBg/hqdefault.jpg">
+        </a>
+
+        <a href="https://youtube.com/shorts/5ES2BaDSSyc" target="_blank" class="video">
+            <img src="https://img.youtube.com/vi/5ES2BaDSSyc/hqdefault.jpg">
+        </a>
+
+    </div>
 
 </div>
 
